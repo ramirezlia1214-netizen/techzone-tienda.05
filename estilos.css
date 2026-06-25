@@ -1,0 +1,114 @@
+/* =====================================================
+   TechZone - Tienda de Tecnología | estilos.css
+   Lia Ramirez Fernandez - ISO310 Unidad 4
+   ===================================================== */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --az:#ff6a00;--az2:#e05a00;--ac:#ffd700;
+  --bg:#0a0a0a;--bg2:#141414;--bg3:#1e1e1e;
+  --tx:#f5f5f5;--tx2:#aaaaaa;--tx3:#666666;
+  --bd:#2e2e2e;--gr:#22c55e;--yw:#ffd700;--rd:#ef4444;
+  --ra:10px;--ra2:16px
+}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;min-height:100vh}
+
+/* NAV */
+header{background:#0d0d0d;border-bottom:2px solid var(--az);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100}
+.logo{font-size:1.4rem;font-weight:800;color:var(--ac);letter-spacing:-.5px}
+nav{display:flex;gap:.25rem}
+nav a{color:var(--tx2);text-decoration:none;padding:.4rem .9rem;border-radius:6px;font-size:.9rem;transition:.2s}
+nav a:hover,nav a.activo{background:rgba(255,106,0,.15);color:var(--az)}
+nav a.activo{color:var(--ac);font-weight:600}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0d0d0d 0%,#1a0800 100%);border-bottom:1px solid #2a1500;text-align:center;padding:5rem 2rem}
+.hero-small{padding:3rem 2rem}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;color:#fff;letter-spacing:-1px;margin-bottom:.5rem}
+.accent{color:var(--az)}
+.subtitulo{font-size:1.1rem;color:var(--tx2);margin-top:.5rem}
+
+/* CARDS */
+.card-section{max-width:960px;margin:2.5rem auto;background:#111;border:1px solid var(--bd);border-radius:8px;padding:2rem 2.5rem}
+.card-section h2{font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--az)}
+.card-section h3{font-size:1.1rem;color:var(--ac);margin:1.5rem 0 .5rem}
+.card-section p{color:var(--tx);margin-bottom:.75rem}
+.card-section ul,.card-section ol{margin-left:1.5rem;margin-bottom:1rem;color:var(--tx)}
+.card-section li{margin-bottom:.35rem}
+code{background:var(--bg3);color:var(--ac);padding:.15rem .4rem;border-radius:3px;font-family:'Courier New',monospace;font-size:.9em}
+
+/* PRODUCTOS */
+.productos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;margin-top:1rem}
+.producto-card{background:var(--bg3);border:1px solid var(--bd);border-radius:8px;padding:1.5rem;text-align:center;transition:.2s}
+.producto-card:hover{border-color:var(--az);transform:translateY(-3px)}
+.prod-icono{font-size:2.5rem;margin-bottom:.75rem}
+.producto-card h3{color:#fff;margin-bottom:.5rem}
+.producto-card p{color:var(--tx2);font-size:.9rem;margin-bottom:1rem}
+.producto-card a{color:var(--az);text-decoration:none;font-weight:600}
+
+/* ESTRUCTURA */
+.estructura-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem}
+.bloque-estructura{background:var(--bg3);border:1px solid var(--bd);border-left:3px solid var(--az);border-radius:6px;padding:1rem}
+.bloque-estructura code{display:block;font-size:1rem;margin-bottom:.5rem;color:var(--ac)}
+.bloque-estructura p{color:var(--tx2);font-size:.9rem;margin:0}
+
+/* IMAGENES */
+.img-container{margin:1.5rem 0;text-align:center}
+.img-container img{max-width:100%;border-radius:8px;border:1px solid var(--bd)}
+.pie-foto{color:var(--tx2);font-size:.85rem;margin-top:.5rem;text-align:center}
+
+/* TABLAS */
+table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.95rem}
+thead tr{background:linear-gradient(90deg,#ff6a00,#e05a00)}
+thead th{padding:.75rem 1rem;color:#fff;text-align:left;font-weight:600}
+tbody tr{border-bottom:1px solid var(--bd);transition:.15s}
+tbody tr:hover{background:var(--bg3)}
+tbody td{padding:.7rem 1rem;color:var(--tx)}
+
+/* BADGES */
+.badge{padding:.2rem .6rem;border-radius:20px;font-size:.8rem;font-weight:600}
+.badge-verde{background:#1c4025;color:var(--gr)}
+.badge-amarillo{background:#2e2000;color:var(--yw)}
+.badge-azul{background:#2e1500;color:var(--az)}
+
+/* INVENTARIO */
+.controles-inv{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.controles-inv button{background:var(--bg3);color:var(--tx);border:1px solid #3a3a3a;padding:.45rem 1rem;border-radius:4px;cursor:pointer;font-size:.88rem;transition:.2s}
+.controles-inv button:hover{background:var(--az);border-color:var(--az);color:#000;font-weight:700}
+.busqueda-inv{display:flex;gap:.5rem;margin-bottom:1rem}
+.busqueda-inv input{flex:1;padding:.5rem .75rem;background:var(--bg3);border:1px solid #3a3a3a;border-radius:4px;color:var(--tx);font-size:.9rem}
+.busqueda-inv input::placeholder{color:var(--tx2)}
+.busqueda-inv input:focus{outline:none;border-color:var(--az)}
+.busqueda-inv button{padding:.5rem 1rem;background:var(--az);color:#000;font-weight:700;border:none;border-radius:4px;cursor:pointer;font-size:.9rem}
+.resultado-op{padding:.75rem 1rem;border-radius:6px;margin-bottom:1rem;font-weight:500;display:none}
+.resultado-info{background:#1a0d00;color:var(--ac);border:1px solid var(--az);display:block}
+.resultado-exito{background:#1c4025;color:var(--gr);border:1px solid #2d6a4f;display:block}
+.resultado-alerta{background:#2e1500;color:var(--yw);border:1px solid #7a3a00;display:block}
+
+/* FORMULARIO */
+.form-wrapper{max-width:620px}
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;color:var(--tx2);font-size:.9rem;margin-bottom:.4rem;font-weight:500}
+.form-group input[type="text"],.form-group input[type="email"],.form-group select,.form-group textarea{width:100%;padding:.6rem .9rem;background:var(--bg3);border:1px solid #3a3a3a;border-radius:4px;color:var(--tx);font-size:.95rem;font-family:inherit;transition:.2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--az)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--tx2)}
+.radio-group,.check-group{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.4rem}
+.radio-group label,.check-group label{display:flex;align-items:center;gap:.4rem;color:var(--tx);cursor:pointer;font-size:.95rem}
+.btn-enviar{background:var(--az);color:#000;border:none;padding:.75rem 2rem;border-radius:4px;font-size:1rem;font-weight:700;cursor:pointer;transition:.2s;margin-top:.5rem}
+.btn-enviar:hover{background:var(--az2)}
+.confirmacion{margin-top:1.5rem;padding:1.25rem;background:#1c1000;border:1px solid var(--az);border-radius:6px;color:var(--ac)}
+.confirmacion h3{margin-bottom:.5rem}
+.confirmacion p{color:#ffcc80;margin-bottom:.25rem}
+
+/* FOOTER */
+footer{background:#0d0d0d;border-top:2px solid var(--az);text-align:center;padding:1.5rem;margin-top:3rem;color:var(--tx2);font-size:.85rem}
+footer a{color:var(--ac);text-decoration:none;margin:0 .25rem}
+footer a:hover{text-decoration:underline}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  header{flex-direction:column;height:auto;padding:1rem;gap:.75rem}
+  nav{flex-wrap:wrap;justify-content:center}
+  .card-section{margin:1rem;padding:1.25rem}
+  .controles-inv button{font-size:.8rem;padding:.4rem .7rem}
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estructura HTML - TechZone</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+  <div class="logo">⚡ TechZone</div>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="estructura.html" class="activo">HTML</a>
+    <a href="catalogo.html">Catálogo</a>
+    <a href="inventario.html">Inventario</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero hero-small">
+    <h1>Estructura <span class="accent">HTML5</span></h1>
+    <p class="subtitulo">Tópico 4.2 — Estructura de una página web</p>
+  </section>
+
+  <div class="card-section">
+    <h2>¿Qué es la estructura HTML5?</h2>
+    <p>HTML5 introdujo etiquetas semánticas que le dan significado a cada parte de la página. En TechZone usamos todas estas etiquetas para organizar el contenido de forma clara y accesible.</p>
+
+    <h3>Etiquetas estructurales usadas en este sitio</h3>
+    <div class="estructura-grid">
+      <div class="bloque-estructura"><code>&lt;!DOCTYPE html&gt;</code><p>Declara que el documento usa HTML5.</p></div>
+      <div class="bloque-estructura"><code>&lt;html lang="es"&gt;</code><p>Elemento raíz de la página con idioma español.</p></div>
+      <div class="bloque-estructura"><code>&lt;head&gt;</code><p>Metadatos: título, charset, viewport y CSS.</p></div>
+      <div class="bloque-estructura"><code>&lt;meta charset&gt;</code><p>UTF-8 para tildes y caracteres especiales.</p></div>
+      <div class="bloque-estructura"><code>&lt;title&gt;</code><p>Texto en la pestaña del navegador.</p></div>
+      <div class="bloque-estructura"><code>&lt;body&gt;</code><p>Todo el contenido visible de la página.</p></div>
+      <div class="bloque-estructura"><code>&lt;header&gt;</code><p>Cabecera con logo y menú de navegación.</p></div>
+      <div class="bloque-estructura"><code>&lt;nav&gt;</code><p>Menú con enlaces a todas las páginas.</p></div>
+      <div class="bloque-estructura"><code>&lt;main&gt;</code><p>Contenido principal único del documento.</p></div>
+      <div class="bloque-estructura"><code>&lt;section&gt;</code><p>Bloques temáticos dentro del contenido.</p></div>
+      <div class="bloque-estructura"><code>&lt;footer&gt;</code><p>Pie de página con créditos y enlaces.</p></div>
+    </div>
+
+    <h3>Secciones de TechZone</h3>
+    <ul>
+      <li><strong>index.html</strong> — Tópico 4.1: Inicio y conceptos HTML</li>
+      <li><strong>estructura.html</strong> — Tópico 4.2: Estructura HTML5 (esta página)</li>
+      <li><strong>catalogo.html</strong> — Tópico 4.3: Etiquetas, listas, imágenes y vínculos</li>
+      <li><strong>inventario.html</strong> — Tópico 4.4: Vectores paralelos con JavaScript</li>
+      <li><strong>contacto.html</strong> — Tópico 4.5: Tablas y formularios</li>
+    </ul>
+
+    <h3>Servicios de TechZone</h3>
+    <ul>
+      <li>Venta de equipos nuevos y reacondicionados</li>
+      <li>Soporte técnico y reparación</li>
+      <li>Asesoría para empresas</li>
+      <li>Envío a domicilio en todo el país</li>
+      <li>Garantía extendida en todos los productos</li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 TechZone - Todos los derechos reservados &nbsp;|&nbsp; Lia Ramirez Fernandez &nbsp;|&nbsp; ISO310 - Unidad 4</p>
+  <p style="margin-top:.4rem">
+    <a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML</a> &nbsp;·&nbsp;
+    <a href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank">MDN Web Docs</a>
+  </p>
+</footer>
+</body>
+</html>

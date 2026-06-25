@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario - TechZone</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+  <div class="logo">⚡ TechZone</div>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="estructura.html">HTML</a>
+    <a href="catalogo.html">Catálogo</a>
+    <a href="inventario.html" class="activo">Inventario</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero hero-small">
+    <h1>Inventario y <span class="accent">Precios</span></h1>
+    <p class="subtitulo">Tópico 4.4 — Vectores paralelos con JavaScript</p>
+  </section>
+
+  <div class="card-section">
+    <h2>Sistema de Inventario</h2>
+    <p>Usamos <strong>vectores paralelos</strong> en JavaScript para manejar los datos: cada arreglo contiene información relacionada en la misma posición: <code>productos[i]</code> → <code>precios[i]</code> → <code>cantidades[i]</code>.</p>
+
+    <div class="controles-inv">
+      <button onclick="opTodo(this)">📋 Todos</button>
+      <button onclick="opTotal(this)">💰 Total inventario</button>
+      <button onclick="opPromedio(this)">📊 Precio promedio</button>
+      <button onclick="opMaximo(this)">⬆️ Más caro</button>
+      <button onclick="opMinimo(this)">⬇️ Más barato</button>
+      <button onclick="opContar(this)">🔢 Contar disponibles</button>
+    </div>
+
+    <div class="busqueda-inv">
+      <input type="text" id="txtBuscar" placeholder="Buscar producto por nombre..." onkeyup="if(event.key==='Enter')buscar()">
+      <button onclick="buscar()">🔍 Buscar</button>
+    </div>
+
+    <div class="resultado-op" id="resBox"></div>
+    <div id="invTabla"></div>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 TechZone - Todos los derechos reservados &nbsp;|&nbsp; Lia Ramirez Fernandez &nbsp;|&nbsp; ISO310 - Unidad 4</p>
+  <p style="margin-top:.4rem">
+    <a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML</a> &nbsp;·&nbsp;
+    <a href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank">MDN Web Docs</a>
+  </p>
+</footer>
+<script>
+const productos=['Laptop Dell Inspiron','iPhone 15 Pro','Samsung Galaxy S24','Monitor HP 24"','Teclado Logitech MX','Mouse Inalámbrico','Audífonos Sony WH','Tablet iPad Air','Laptop Asus ROG','Cargador USB-C 65W'];
+const precios=[35000,62000,48000,12500,4800,2200,8900,28000,55000,1500];
+const cantidades=[8,5,7,12,20,30,15,6,3,40];
+
+function setBtn(el){document.querySelectorAll('.controles-inv button').forEach(b=>{b.style.background='var(--bg3,#1e1e1e)';b.style.color='var(--tx)';b.style.fontWeight='normal'});el.style.background='#ff6a00';el.style.color='#000';el.style.fontWeight='700';}
+function showRes(msg,tipo){const d=document.getElementById('resBox');d.className='resultado-op resultado-'+tipo;d.innerHTML=msg;}
+function renderTabla(filas){
+  document.getElementById('invTabla').innerHTML=`
+    <table><thead><tr><th>#</th><th>Producto</th><th>Precio (RD$)</th><th>Unidades</th><th>Subtotal</th></tr></thead>
+    <tbody>${filas.map((i,n)=>`<tr><td>${n+1}</td><td>${productos[i]}</td><td>${precios[i].toLocaleString()}</td><td>${cantidades[i]}</td><td>${(precios[i]*cantidades[i]).toLocaleString()}</td></tr>`).join('')}
+    </tbody></table>`;
+}
+function opTodo(el){setBtn(el);renderTabla(productos.map((_,i)=>i));showRes(`Se muestran los ${productos.length} productos.`,'info');}
+function opTotal(el){setBtn(el);let t=0;precios.forEach((p,i)=>t+=p*cantidades[i]);showRes(`💰 Valor total del inventario: <strong>RD$ ${t.toLocaleString()}</strong>`,'exito');renderTabla(productos.map((_,i)=>i));}
+function opPromedio(el){setBtn(el);const p=Math.round(precios.reduce((a,b)=>a+b,0)/precios.length);showRes(`📊 Precio promedio: <strong>RD$ ${p.toLocaleString()}</strong>`,'info');renderTabla(productos.map((_,i)=>i));}
+function opMaximo(el){setBtn(el);let idx=0;precios.forEach((p,i)=>{if(p>precios[idx])idx=i;});showRes(`⬆️ Más caro: <strong>${productos[idx]}</strong> — RD$ ${precios[idx].toLocaleString()}`,'exito');renderTabla(productos.map((_,i)=>i));}
+function opMinimo(el){setBtn(el);let idx=0;precios.forEach((p,i)=>{if(p<precios[idx])idx=i;});showRes(`⬇️ Más barato: <strong>${productos[idx]}</strong> — RD$ ${precios[idx].toLocaleString()}`,'info');renderTabla(productos.map((_,i)=>i));}
+function opContar(el){setBtn(el);const c=cantidades.filter(x=>x>0).length;showRes(`🔢 Disponibles: <strong>${c} de ${productos.length}</strong>`,'exito');renderTabla(productos.map((_,i)=>i));}
+function buscar(){
+  const t=document.getElementById('txtBuscar').value.toLowerCase().trim();
+  if(!t){showRes('Escribe algo para buscar.','alerta');return;}
+  const r=productos.map((p,i)=>({p,i})).filter(x=>x.p.toLowerCase().includes(t));
+  if(!r.length){showRes(`No se encontró "${t}".`,'alerta');document.getElementById('invTabla').innerHTML='';return;}
+  showRes(`🔍 ${r.length} resultado(s) para "<strong>${t}</strong>"`,'exito');
+  renderTabla(r.map(x=>x.i));
+}
+opTodo(document.querySelector('.controles-inv button'));
+</script>
+</body>
+</html>

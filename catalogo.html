@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo - TechZone</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+    .tab{padding:.45rem 1rem;border-radius:6px;border:1px solid var(--bd);background:var(--bg2,#141414);color:var(--tx2);cursor:pointer;font-size:.88rem;transition:.2s}
+    .tab.on{background:#ff6a00;color:#000;border-color:#ff6a00;font-weight:700}
+    .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
+    .prod-card{background:#141414;border:1px solid var(--bd);border-radius:10px;padding:1.25rem;transition:.2s}
+    .prod-card:hover{border-color:#ff6a00}
+    .prod-thumb{width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:.75rem;display:block;background:#1e1e1e}
+    .prod-name{font-weight:700;font-size:.95rem;margin-bottom:.25rem}
+    .prod-desc{color:var(--tx2);font-size:.82rem;margin-bottom:.75rem}
+    .prod-price{color:#ffd700;font-weight:700;font-size:1.05rem}
+    .prod-stock{font-size:.75rem;color:var(--tx3);margin-top:.2rem}
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">⚡ TechZone</div>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="estructura.html">HTML</a>
+    <a href="catalogo.html" class="activo">Catálogo</a>
+    <a href="inventario.html">Inventario</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero hero-small">
+    <h1>Catálogo de <span class="accent">Productos</span></h1>
+    <p class="subtitulo">Tópico 4.3 — Etiquetas, formato, listas, imágenes y vínculos</p>
+  </section>
+
+  <div class="card-section">
+    <h2>💻 Laptops</h2>
+    <p>Nuestras laptops son ideales para <strong>trabajo</strong>, <strong>estudio</strong> y <strong>gaming</strong>. Contamos con modelos de alto rendimiento y <em>excelente relación calidad-precio</em>.</p>
+
+    <h3>Marcas disponibles</h3>
+    <ul>
+      <li>Dell — Inspiron y XPS</li>
+      <li>HP — Pavilion y Spectre</li>
+      <li>Lenovo — IdeaPad y ThinkPad</li>
+      <li>Apple — MacBook Air y MacBook Pro</li>
+      <li>Asus — VivoBook y ROG (gaming)</li>
+    </ul>
+
+    <h3>Características más buscadas</h3>
+    <ol>
+      <li>Procesador Intel Core i5/i7 o AMD Ryzen</li>
+      <li>8 GB o 16 GB de RAM</li>
+      <li>Almacenamiento SSD de 256 GB o más</li>
+      <li>Pantalla Full HD o superior</li>
+      <li>Batería de larga duración</li>
+    </ol>
+
+    <div class="img-container">
+      <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&q=80"
+           alt="Laptop moderna sobre escritorio con pantalla encendida mostrando código" width="500">
+      <p class="pie-foto"><em>Laptops de última generación disponibles en TechZone</em></p>
+    </div>
+
+    <h2 style="margin-top:2rem">📱 Smartphones</h2>
+    <p>Los <strong>mejores teléfonos inteligentes</strong> del mercado. Desde gamas económicas hasta los modelos <mark style="background:#2e1500;color:#ffd700;padding:.1rem .3rem">más avanzados del momento</mark>.</p>
+
+    <h3>Modelos destacados</h3>
+    <ul>
+      <li><strong>iPhone 15 Pro</strong> — Titanio, cámara 48MP, chip A17 Pro</li>
+      <li><strong>Samsung Galaxy S24</strong> — Android, pantalla AMOLED 120Hz</li>
+      <li><strong>Xiaomi 14</strong> — Cámara Leica, excelente precio</li>
+      <li><strong>Google Pixel 8</strong> — IA integrada, Android puro</li>
+    </ul>
+
+    <div class="img-container">
+      <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80"
+           alt="Varios smartphones modernos sobre superficie plana con pantallas encendidas" width="500">
+      <p class="pie-foto"><em>Smartphones de todas las gamas en TechZone</em></p>
+    </div>
+
+    <h2 style="margin-top:2rem">Filtrar por categoría</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="prod-grid" id="prodGrid"></div>
+
+    <h3>🔗 Vínculos de referencia</h3>
+    <ul>
+      <li><a href="index.html" style="color:var(--ac)">← Volver al Inicio</a></li>
+      <li><a href="inventario.html" style="color:var(--ac)">Ver Inventario con precios →</a></li>
+      <li><a href="contacto.html" style="color:var(--ac)">Hacer una consulta →</a></li>
+      <li><a href="https://www.w3schools.com" target="_blank" style="color:var(--ac)">W3Schools (externo)</a></li>
+      <li><a href="https://developer.mozilla.org/es/" target="_blank" style="color:var(--ac)">MDN Web Docs (externo)</a></li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 TechZone - Todos los derechos reservados &nbsp;|&nbsp; Lia Ramirez Fernandez &nbsp;|&nbsp; ISO310 - Unidad 4</p>
+  <p style="margin-top:.4rem">
+    <a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML</a> &nbsp;·&nbsp;
+    <a href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank">MDN Web Docs</a>
+  </p>
+</footer>
+<script>
+const prodData=[
+  {cat:'Laptops',nombre:'Dell Inspiron 15',desc:'Intel Core i5, 8GB RAM, 512GB SSD',precio:35000,stock:8,img:'https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=80',alt:'Laptop Dell Inspiron 15'},
+  {cat:'Laptops',nombre:'Asus ROG Gaming',desc:'Ryzen 7, 16GB RAM, RTX 4060',precio:55000,stock:3,img:'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&q=80',alt:'Laptop gaming Asus ROG'},
+  {cat:'Laptops',nombre:'HP Pavilion 14',desc:'Intel Core i3, 8GB RAM, 256GB SSD',precio:22000,stock:12,img:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80',alt:'Laptop HP Pavilion 14'},
+  {cat:'Smartphones',nombre:'iPhone 15 Pro',desc:'Chip A17 Pro, cámara 48MP, titanio',precio:62000,stock:5,img:'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&q=80',alt:'iPhone 15 Pro titanio'},
+  {cat:'Smartphones',nombre:'Samsung Galaxy S24',desc:'Android, AMOLED 120Hz, 8GB RAM',precio:48000,stock:7,img:'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=80',alt:'Samsung Galaxy S24'},
+  {cat:'Smartphones',nombre:'Xiaomi 14',desc:'Cámara Leica, 5000mAh, 256GB',precio:28000,stock:10,img:'https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400&q=80',alt:'Smartphone Xiaomi 14'},
+  {cat:'Monitores',nombre:'HP 24" Full HD',desc:'1080p, 75Hz, HDMI + VGA',precio:12500,stock:12,img:'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=400&q=80',alt:'Monitor HP 24 pulgadas'},
+  {cat:'Monitores',nombre:'LG 27" 4K IPS',desc:'4K, 60Hz, USB-C, HDR',precio:22000,stock:6,img:'https://images.unsplash.com/photo-1586210579191-33b45e38fa2c?w=400&q=80',alt:'Monitor LG 27 pulgadas 4K'},
+  {cat:'Accesorios',nombre:'Sony WH-1000XM5',desc:'Cancelación de ruido, 30h batería',precio:8900,stock:15,img:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80',alt:'Audífonos Sony WH-1000XM5'},
+  {cat:'Accesorios',nombre:'Logitech MX Keys',desc:'Teclado inalámbrico, retroiluminado',precio:4800,stock:20,img:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&q=80',alt:'Teclado Logitech MX Keys'},
+];
+const cats=['Todos',...new Set(prodData.map(p=>p.cat))];
+const tabsEl=document.getElementById('tabs');
+cats.forEach(c=>{
+  const b=document.createElement('button');
+  b.className='tab'+(c==='Todos'?' on':'');
+  b.textContent=c;
+  b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));b.classList.add('on');renderProds(c==='Todos'?prodData:prodData.filter(p=>p.cat===c));};
+  tabsEl.appendChild(b);
+});
+function renderProds(lista){
+  document.getElementById('prodGrid').innerHTML=lista.map(p=>`
+    <div class="prod-card">
+      <img class="prod-thumb" src="${p.img}" alt="${p.alt}" loading="lazy">
+      <div class="prod-name">${p.nombre}</div>
+      <div class="prod-desc">${p.desc}</div>
+      <div class="prod-price">RD$ ${p.precio.toLocaleString()}</div>
+      <div class="prod-stock">${p.stock} unidades disponibles</div>
+    </div>`).join('');
+}
+renderProds(prodData);
+</script>
+</body>
+</html>
